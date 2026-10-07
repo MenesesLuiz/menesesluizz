@@ -19,11 +19,20 @@ export default function App() {
       document.fonts.ready.then(() => ScrollTrigger.refresh())
       if (prefersReducedMotion()) return
 
-      gsap.set('[data-reveal]', { y: 32, opacity: 0 })
+      // Reveal por recorte (sem fade): o bloco sobe enquanto o clip-path abre de baixo para cima.
+      gsap.set('[data-reveal]', { y: 40, clipPath: 'inset(0% 0% 100% 0%)' })
       ScrollTrigger.batch('[data-reveal]', {
         start: 'top 88%',
         once: true,
-        onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.08 }),
+        onEnter: (els) =>
+          gsap.to(els, {
+            y: 0,
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1,
+            ease: 'expo.out',
+            stagger: 0.08,
+            clearProps: 'clipPath,transform',
+          }),
       })
     },
     { scope: mainRef },

@@ -70,14 +70,14 @@ export function Work() {
           <a
             data-reveal
             href="#contato"
-            className="font-display border-cream hover:bg-cream hover:text-graphite inline-flex items-center gap-2 rounded-full border px-6 py-3 text-lg tracking-widest transition-colors"
+            className="font-display border-cream hover:bg-cream hover:text-graphite inline-flex items-center gap-2 rounded-full border px-6 py-3 text-lg tracking-widest"
           >
             Vamos conversar <ArrowUpRightIcon className="size-5" />
           </a>
         </div>
       </div>
 
-      <div aria-hidden className="absolute inset-x-12 bottom-10 hidden h-px bg-white/10 md:block">
+      <div aria-hidden className="absolute inset-x-12 bottom-10 hidden h-px bg-cream md:block">
         <div ref={progressRef} className="bg-flame h-full origin-left" />
       </div>
     </section>
@@ -107,7 +107,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <MockPreview number={number} accent={project.accent} />
           )}
           {!project.url && (
-            <span className="font-display bg-graphite/80 absolute top-4 right-4 rounded-full border px-3 py-1 text-xs tracking-widest backdrop-blur-sm">
+            <span className="font-display bg-graphite text-cream absolute top-4 right-4 rounded-full px-3 py-1 text-xs tracking-widest">
               Em breve
             </span>
           )}
@@ -138,24 +138,24 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   )
 }
 
-/** Prévia gerada só com CSS enquanto não há print do site: janela de navegador estilizada. */
+/** Prévia gerada só com CSS enquanto não há print do site: janela de navegador em cor sólida. */
 function MockPreview({ number, accent }: { number: string; accent: Project['accent'] }) {
   return (
-    <div className="flex size-full flex-col transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-      <div className="flex items-center gap-1.5 border-b px-4 py-3">
-        <span className="bg-cream/20 size-2.5 rounded-full" />
-        <span className="bg-cream/20 size-2.5 rounded-full" />
-        <span className="bg-cream/20 size-2.5 rounded-full" />
-        <span className="bg-cream/10 ml-4 h-2.5 w-1/3 rounded-full" />
+    <div className={cn('text-graphite flex size-full flex-col transition-transform duration-700 ease-out group-hover:scale-[1.03]', accentBg[accent])}>
+      <div className="border-graphite flex items-center gap-1.5 border-b-2 px-4 py-3">
+        <span className="bg-graphite size-2.5 rounded-full" />
+        <span className="bg-graphite size-2.5 rounded-full" />
+        <span className="bg-graphite size-2.5 rounded-full" />
+        <span className="border-graphite ml-4 h-2.5 w-1/3 rounded-full border" />
       </div>
       <div className="relative flex-1 overflow-hidden p-6 md:p-8">
-        <div className={cn('absolute -right-[10%] -bottom-[30%] aspect-square w-3/5 rounded-full opacity-80 blur-3xl', accentBg[accent])} />
+        <div className="bg-graphite absolute -right-[10%] -bottom-[30%] aspect-square w-3/5 rounded-full" />
         <div className="relative space-y-3">
-          <div className="bg-cream/15 h-3 w-1/4 rounded-full" />
-          <div className="bg-cream/25 h-6 w-2/3 rounded-full md:h-8" />
-          <div className="bg-cream/25 h-6 w-1/2 rounded-full md:h-8" />
+          <div className="bg-graphite h-3 w-1/4 rounded-full" />
+          <div className="bg-graphite h-6 w-2/3 rounded-full md:h-8" />
+          <div className="bg-graphite h-6 w-1/2 rounded-full md:h-8" />
         </div>
-        <span className="font-display text-outline text-cream/40 absolute bottom-2 left-6 text-[7rem] leading-none md:text-[10rem]">
+        <span className="font-display text-outline absolute bottom-2 left-6 text-[7rem] leading-none md:text-[10rem]">
           {number}
         </span>
       </div>

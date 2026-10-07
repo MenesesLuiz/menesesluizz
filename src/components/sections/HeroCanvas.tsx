@@ -11,16 +11,16 @@ const vertexShader = /* glsl */ `
   }
 `
 
-// Ruído fractal com distorção de domínio: manchas lentas nas cores da paleta que reagem ao mouse.
+// Curvas de nível de um campo de ruído que se move devagar. Cada pixel recebe exatamente uma cor
+// da paleta (sem mistura nem transparência): grafite de fundo, linhas oliva e laranja perto do cursor.
 const fragmentShader = /* glsl */ `
   precision mediump float;
   uniform float uTime;
   uniform vec2 uRes;
   uniform vec2 uMouse;
   uniform vec3 uBase;
-  uniform vec3 uOlive;
-  uniform vec3 uMint;
-  uniform vec3 uFlame;
+  uniform vec3 uLine;
+  uniform vec3 uHot;
   varying vec2 vUv;
 
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -36,7 +36,7 @@ const fragmentShader = /* glsl */ `
   float fbm(vec2 p) {
     float v = 0.0;
     float a = 0.5;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
       v += a * noise(p);
       p *= 2.03;
       a *= 0.5;
@@ -46,34 +46,29 @@ const fragmentShader = /* glsl */ `
 
   void main() {
     vec2 aspect = vec2(uRes.x / uRes.y, 1.0);
-    vec2 p = (vUv - 0.5) * aspect * 2.4;
-    vec2 m = (uMouse - 0.5) * aspect * 2.4;
-    float t = uTime * 0.05;
+    vec2 p = (vUv - 0.5) * aspect * 2.2;
+    vec2 m = (uMouse - 0.5) * aspect * 2.2;
+    float t = uTime * 0.04;
 
     vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t));
-    vec2 r = vec2(fbm(p + 3.0 * q + vec2(1.7, 9.2) + 0.15 * t),
-                  fbm(p + 3.0 * q + vec2(8.3, 2.8) - 0.12 * t));
     float d = length(p - m);
-    float f = fbm(p + 2.5 * r + 0.5 * exp(-d * d * 1.2));
+    // O cursor levanta o "terreno" ao redor dele, deformando as linhas.
+    float field = fbm(p + 1.6 * q) + 0.18 * exp(-d * d * 3.0);
+
+    // Distância até a curva de nível mais próxima, em pixels (fwidth deixa a espessura constante).
+    float v = field * 11.0;
+    float dist = abs(fract(v - 0.5) - 0.5) / fwidth(v);
+    bool onLine = dist < 0.9;
 
     vec3 col = uBase;
-    col = mix(col, uOlive, smoothstep(0.45, 0.9, f) * 0.28);
-    col = mix(col, uMint, smoothstep(0.7, 1.1, length(q)) * 0.12);
-    col = mix(col, uFlame, smoothstep(0.7, 0.95, f) * smoothstep(0.35, 0.8, r.x) * 0.5);
-
-    vec2 v = vUv - 0.5;
-    col *= 1.0 - dot(v, v) * 0.9;
+    if (onLine) col = d < 0.45 ? uHot : uLine;
     gl_FragColor = vec4(col, 1.0);
   }
 `
 
-/** Fundo WebGL do hero. Resolução reduzida, ~40 fps e pausa fora da tela ou com a aba oculta. */
-export default function HeroCanvas({ onReady }: { onReady?: () => void }) {
+/** Fundo WebGL do hero. ~40 fps e pausa fora da tela ou com a aba oculta. */
+export default function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const onReadyRef = useRef(onReady)
-  useEffect(() => {
-    onReadyRef.current = onReady
-  }, [onReady])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -83,10 +78,10 @@ export default function HeroCanvas({ onReady }: { onReady?: () => void }) {
     try {
       renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'low-power' })
     } catch {
-      return // Sem WebGL: o gradiente em CSS por baixo continua visível.
+      return // Sem WebGL: o fundo grafite sólido por baixo continua visível.
     }
-    // O ruído é suave, então renderizar abaixo da resolução da tela não aparece e economiza GPU.
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5) * 0.6)
+    // Resolução cheia (até 1,5x): em resolução reduzida o navegador suavizaria as linhas ao ampliar.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
 
     const scene = new Scene()
     const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1)
@@ -96,9 +91,8 @@ export default function HeroCanvas({ onReady }: { onReady?: () => void }) {
       uRes: { value: new Vector2(1, 1) },
       uMouse: { value: new Vector2(0.5, 0.5) },
       uBase: { value: rgb(0x272932) },
-      uOlive: { value: rgb(0xc0d684) },
-      uMint: { value: rgb(0xcbeaa6) },
-      uFlame: { value: rgb(0xe53d00) },
+      uLine: { value: rgb(0xc0d684) },
+      uHot: { value: rgb(0xe53d00) },
     }
     const material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms })
     scene.add(new Mesh(geometry, material))
@@ -126,19 +120,14 @@ export default function HeroCanvas({ onReady }: { onReady?: () => void }) {
     let frame = 0
     let last = 0
     let elapsed = 0
-    let first = true
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop)
       if (!inView || document.hidden || now - last < 25) return
       elapsed += Math.min(now - last, 50) / 1000
       last = now
       uniforms.uTime.value = elapsed
-      uniforms.uMouse.value.lerp(mouseTarget, 0.04)
+      uniforms.uMouse.value.lerp(mouseTarget, 0.06)
       renderer.render(scene, camera)
-      if (first) {
-        first = false
-        onReadyRef.current?.()
-      }
     }
     frame = requestAnimationFrame(loop)
 

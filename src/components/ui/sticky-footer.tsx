@@ -7,7 +7,7 @@ import { GithubIcon, LinkedinIcon, WhatsappIcon } from './brand-icons'
 import { Button } from './button'
 
 // Baseado no sticky-footer do 21st.dev. A animação de entrada, que usava o pacote
-// 'motion', foi refeita com GSAP para o site ter uma só biblioteca de animação.
+// 'motion', foi refeita com GSAP, e os brilhos radiais e o desfoque saíram: o site usa só cores sólidas.
 
 interface FooterLink {
 	title: string
@@ -34,14 +34,6 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 			<div className="fixed bottom-0 h-(--footer-h) w-full">
 				<div className="sticky-footer-inner sticky h-full overflow-y-auto">
 					<div className="relative flex size-full flex-col justify-between gap-5 border-t px-4 py-8 md:px-12">
-						<div
-							aria-hidden
-							className="absolute inset-0 isolate z-0 contain-strict"
-						>
-							<div className="bg-[radial-gradient(68.54%_68.72%_at_55.02%_31.46%,--theme(--color-foreground/.06)_0,hsla(0,0%,55%,.02)_50%,--theme(--color-foreground/.01)_80%)] absolute top-0 left-0 h-320 w-140 -translate-y-87.5 -rotate-45 rounded-full" />
-							<div className="bg-[radial-gradient(50%_50%_at_50%_50%,--theme(--color-foreground/.04)_0,--theme(--color-foreground/.01)_80%,transparent_100%)] absolute top-0 left-0 h-320 w-60 [translate:5%_-50%] -rotate-45 rounded-full" />
-							<div className="bg-[radial-gradient(50%_50%_at_50%_50%,--theme(--color-foreground/.04)_0,--theme(--color-foreground/.01)_80%,transparent_100%)] absolute top-0 left-0 h-320 w-60 -translate-y-87.5 -rotate-45 rounded-full" />
-						</div>
 						<div className="relative mt-10 grid grid-cols-2 gap-8 md:flex md:flex-row xl:mt-0">
 							<AnimatedContainer className="col-span-2 w-full max-w-sm space-y-4 md:min-w-2xs">
 								<p className="font-display text-3xl tracking-wide">
@@ -89,7 +81,7 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 														href={link.href}
 														target={link.href.startsWith('http') ? '_blank' : undefined}
 														rel="noreferrer"
-														className="hover:text-foreground inline-flex items-center transition-all duration-300"
+														className="hover:text-cream inline-flex items-center"
 													>
 														{link.icon && <link.icon className="me-1 size-4" />}
 														{link.title}
@@ -104,7 +96,7 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 						<AnimatedContainer delay={0.3} className="relative">
 							<p
 								aria-hidden
-								className="font-display text-cream/90 text-center text-[15.5vw] leading-[0.8] select-none md:text-[12.5vw]"
+								className="font-display text-cream text-center text-[15.5vw] leading-[0.8] select-none md:text-[12.5vw]"
 							>
 								MenesesLuiz<span className="text-flame">.dev</span>
 							</p>
@@ -153,14 +145,14 @@ function AnimatedContainer({ delay = 0.1, children, ...props }: AnimatedContaine
 			const el = ref.current
 			if (!el || prefersReducedMotion()) return
 			// O conteúdo do footer é fixo na tela; o gatilho é o próprio <footer>, que segue o fluxo da página.
+			// Entrada por recorte, sem fade nem desfoque.
 			gsap.from(el, {
-				filter: 'blur(4px)',
-				y: -8,
-				opacity: 0,
+				clipPath: 'inset(0% 0% 100% 0%)',
+				y: -16,
 				duration: 0.8,
 				delay,
-				ease: 'power2.out',
-				clearProps: 'filter',
+				ease: 'expo.out',
+				clearProps: 'clipPath',
 				scrollTrigger: { trigger: el.closest('footer'), start: 'top 75%', once: true },
 			})
 		},

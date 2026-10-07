@@ -89,8 +89,8 @@ function PlaceholderCard() {
         <AwardIcon className="size-10" />
         <span className="font-display tracking-widest">Certificado em breve</span>
       </div>
-      <div className="bg-cream/10 mt-4 h-6 w-2/3 rounded-full" />
-      <div className="bg-cream/5 mt-2 h-4 w-1/3 rounded-full" />
+      <div className="bg-olive mt-4 h-6 w-2/3 rounded-full" />
+      <div className="bg-mint mt-2 h-4 w-1/3 rounded-full" />
     </div>
   )
 }

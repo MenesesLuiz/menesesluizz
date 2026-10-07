@@ -7,7 +7,8 @@ export function useSmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion()) return
 
-    const lenis = new Lenis({ anchors: true, lerp: 0.1 })
+    // offset: desconta a barra fixa do topo ao navegar pelos links do menu.
+    const lenis = new Lenis({ anchors: { offset: -64 }, lerp: 0.1 })
     lenis.on('scroll', ScrollTrigger.update)
 
     const tick = (time: number) => lenis.raf(time * 1000)

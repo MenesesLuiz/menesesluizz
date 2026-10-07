@@ -39,7 +39,7 @@ export function Stack() {
 
       <div className="mt-16 space-y-6 md:mt-24 md:space-y-10">
         {rows.map((row, i) => (
-          <div key={i} className="marquee-mask overflow-hidden">
+          <div key={i} className="marquee-row overflow-hidden">
             <ul
               className="marquee"
               data-reverse={row.reverse || undefined}
@@ -51,9 +51,9 @@ export function Stack() {
                   <li
                     key={`${copy}-${icon.slug}`}
                     aria-hidden={copy === 1 || undefined}
-                    className="group hover:border-flame/60 mr-4 flex shrink-0 items-center gap-4 rounded-full border px-6 py-4 transition-colors md:mr-6 md:px-8 md:py-5"
+                    className="group hover:border-flame mr-4 flex shrink-0 items-center gap-4 rounded-full border px-6 py-4 md:mr-6 md:px-8 md:py-5"
                   >
-                    <SimpleIconSvg icon={icon} className="text-cream group-hover:text-flame size-7 transition-colors md:size-9" />
+                    <SimpleIconSvg icon={icon} className="text-cream group-hover:text-flame size-7 md:size-9" />
                     <span className="font-display text-2xl tracking-wide md:text-3xl">{icon.title}</span>
                   </li>
                 )),

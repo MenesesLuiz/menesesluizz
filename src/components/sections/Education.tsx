@@ -32,17 +32,17 @@ export function Education() {
       <ol className="mt-16 md:mt-24">
         {education.map((item) => (
           <li key={item.course} className="group relative">
-            <div data-line aria-hidden className="bg-graphite/25 h-px origin-left" />
+            <div data-line aria-hidden className="bg-graphite h-px origin-left" />
             <div className="grid gap-4 py-10 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-10 md:py-14">
               <p
                 data-reveal
-                className="font-display text-outline text-graphite group-hover:text-flame text-5xl whitespace-nowrap transition-colors duration-500 md:text-6xl lg:text-8xl"
+                className="font-display text-outline text-graphite group-hover:text-flame text-5xl whitespace-nowrap md:text-6xl lg:text-8xl"
               >
                 {item.period}
               </p>
               <div data-reveal>
                 <h3 className="font-display text-4xl md:text-5xl">{item.course}</h3>
-                <p className="text-graphite/70 mt-2 text-base md:text-lg">
+                <p className="text-graphite mt-2 text-base md:text-lg">
                   <abbr title={item.institutionFull} className="font-semibold no-underline">
                     {item.institution}
                   </abbr>{' '}
@@ -56,7 +56,7 @@ export function Education() {
           </li>
         ))}
       </ol>
-      <div data-line aria-hidden className="bg-graphite/25 h-px origin-left" />
+      <div data-line aria-hidden className="bg-graphite h-px origin-left" />
     </section>
   )
 }
