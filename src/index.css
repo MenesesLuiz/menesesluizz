@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/* Paleta: https://coolors.co/272932-f3f9d2-cbeaa6-c0d684-e53d00 */
+@theme {
+  --color-graphite: #272932;
+  --color-cream: #f3f9d2;
+  --color-mint: #cbeaa6;
+  --color-olive: #c0d684;
+  --color-flame: #e53d00;
+
+  --font-display: 'Staatliches', 'Impact', 'Arial Narrow', sans-serif;
+  --font-sans: 'K2D', system-ui, sans-serif;
+
+  /* Tokens no padrão shadcn, mapeados para a paleta */
+  --color-background: #272932;
+  --color-foreground: #f3f9d2;
+  --color-muted: #2f313b;
+  --color-muted-foreground: rgb(243 249 210 / 0.62);
+  --color-border: rgb(243 249 210 / 0.14);
+  --color-input: rgb(243 249 210 / 0.2);
+  --color-ring: #e53d00;
+  --color-primary: #e53d00;
+  --color-primary-foreground: #f3f9d2;
+  --color-secondary: #c0d684;
+  --color-secondary-foreground: #272932;
+  --color-accent: rgb(243 249 210 / 0.08);
+  --color-accent-foreground: #f3f9d2;
+  --color-destructive: #e53d00;
+  --color-destructive-foreground: #f3f9d2;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-flame);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 3px;
+  }
+}
+
+/* Texto vazado (anos na seção de formação) */
+.text-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* Cards do portfolio: no desktop a largura respeita a altura da tela */
+@media (min-width: 768px) {
+  .project-card {
+    width: min(60vw, 52rem, calc((100svh - 15rem) * 1.6));
+  }
+}
+
+/* Carrossel infinito do tech stack: só CSS, roda no compositor */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee[data-reverse] {
+  animation-direction: reverse;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-mask:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Footer revelado por baixo do conteúdo */
+.sticky-footer {
+  --footer-h: 620px;
+  height: var(--footer-h);
+}
+
+@media (min-width: 768px) {
+  .sticky-footer {
+    --footer-h: 560px;
+  }
+}
+
+.sticky-footer-inner {
+  top: calc(100vh - var(--footer-h));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
