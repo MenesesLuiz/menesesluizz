@@ -93,13 +93,9 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <p data-hero-in className="text-muted-foreground bg-graphite mt-8 max-w-md py-2 pr-4 text-base md:text-lg">
-          Sites rápidos e leves, com movimento na medida certa, para marcas que querem ser lembradas.
-        </p>
       </div>
 
-      <div data-hero-in className="text-muted-foreground flex items-end justify-between px-4 pb-8 text-sm md:px-12">
-        <p className="bg-graphite py-1 pr-3">Disponível para freelas</p>
+      <div data-hero-in className="text-muted-foreground flex items-end justify-end px-4 pb-8 text-sm md:px-12">
         <a href="#trabalhos" className="hover:text-cream bg-graphite inline-flex items-center gap-2 py-1 pl-3">
           Ver trabalhos <ArrowDownIcon className="size-4 animate-bounce" />
         </a>
