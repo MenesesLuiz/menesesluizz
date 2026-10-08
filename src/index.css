@@ -1,33 +1,55 @@
 @import 'tailwindcss';
 @import 'lenis/dist/lenis.css';
 
-/* Paleta: https://coolors.co/272932-f3f9d2-cbeaa6-c0d684-e53d00 */
+/* Fontes hospedadas no próprio site (subconjunto latino do Google Fonts, licença OFL). */
+@font-face {
+  font-family: 'Staatliches';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/staatliches-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'K2D';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/k2d-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'K2D';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/k2d-600.woff2') format('woff2');
+}
+
+/* Paleta: https://coolors.co/050517-f40000-667761-eae1df-e3d8f1 */
 @theme {
-  --color-graphite: #272932;
-  --color-cream: #f3f9d2;
-  --color-mint: #cbeaa6;
-  --color-olive: #c0d684;
-  --color-flame: #e53d00;
+  --color-ink: #050517;
+  --color-bone: #eae1df;
+  --color-lilac: #e3d8f1;
+  --color-sage: #667761;
+  --color-crimson: #f40000;
 
   --font-display: 'Staatliches', 'Impact', 'Arial Narrow', sans-serif;
   --font-sans: 'K2D', system-ui, sans-serif;
 
   /* Tokens no padrão shadcn. Regra: só as 5 cores da paleta, sem transparência. */
-  --color-background: #272932;
-  --color-foreground: #f3f9d2;
-  --color-muted: #272932;
-  --color-muted-foreground: #cbeaa6;
-  --color-border: #f3f9d2;
-  --color-input: #f3f9d2;
-  --color-ring: #e53d00;
-  --color-primary: #e53d00;
-  --color-primary-foreground: #f3f9d2;
-  --color-secondary: #c0d684;
-  --color-secondary-foreground: #272932;
-  --color-accent: #f3f9d2;
-  --color-accent-foreground: #272932;
-  --color-destructive: #e53d00;
-  --color-destructive-foreground: #f3f9d2;
+  --color-background: #050517;
+  --color-foreground: #eae1df;
+  --color-muted: #050517;
+  --color-muted-foreground: #e3d8f1;
+  --color-border: #eae1df;
+  --color-input: #eae1df;
+  --color-ring: #f40000;
+  --color-primary: #f40000;
+  --color-primary-foreground: #eae1df;
+  --color-secondary: #667761;
+  --color-secondary-foreground: #050517;
+  --color-accent: #eae1df;
+  --color-accent-foreground: #050517;
+  --color-destructive: #f40000;
+  --color-destructive-foreground: #eae1df;
 }
 
 @layer base {
@@ -46,12 +68,12 @@
   }
 
   ::selection {
-    background: var(--color-flame);
-    color: var(--color-cream);
+    background: var(--color-crimson);
+    color: var(--color-bone);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-flame);
+    outline: 2px solid var(--color-crimson);
     outline-offset: 3px;
   }
 }

@@ -37,7 +37,7 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 						<div className="relative mt-10 grid grid-cols-2 gap-8 md:flex md:flex-row xl:mt-0">
 							<AnimatedContainer className="col-span-2 w-full max-w-sm space-y-4 md:min-w-2xs">
 								<p className="font-display text-3xl tracking-wide">
-									ML<span className="text-flame">.</span>dev
+									ML<span className="text-crimson">.</span>dev
 								</p>
 								<p className="text-muted-foreground mt-8 text-sm md:mt-0">
 									Sites criativos, rápidos e leves, feitos para funcionar bem
@@ -50,7 +50,7 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 											asChild
 											size="icon"
 											variant="outline"
-											className="hover:text-flame size-8"
+											className="hover:text-crimson size-8"
 										>
 											<a
 												href={link.href}
@@ -71,7 +71,7 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 									className="w-full"
 								>
 									<div>
-										<h3 className="font-display text-flame text-sm tracking-widest uppercase">
+										<h3 className="font-display text-crimson text-sm tracking-widest uppercase">
 											{group.label}
 										</h3>
 										<ul className="text-muted-foreground mt-4 space-y-2 text-sm md:text-xs lg:text-sm">
@@ -81,7 +81,7 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 														href={link.href}
 														target={link.href.startsWith('http') ? '_blank' : undefined}
 														rel="noreferrer"
-														className="hover:text-cream inline-flex items-center"
+														className="hover:text-bone inline-flex items-center"
 													>
 														{link.icon && <link.icon className="me-1 size-4" />}
 														{link.title}
@@ -96,9 +96,9 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 						<AnimatedContainer delay={0.3} className="relative">
 							<p
 								aria-hidden
-								className="font-display text-cream text-center text-[15.5vw] leading-[0.8] select-none md:text-[12.5vw]"
+								className="font-display text-bone text-center text-[15.5vw] leading-[0.8] select-none md:text-[12.5vw]"
 							>
-								MenesesLuiz<span className="text-flame">.dev</span>
+								MenesesLuiz<span className="text-crimson">.dev</span>
 							</p>
 						</AnimatedContainer>
 						<div className="text-muted-foreground relative flex flex-col items-center justify-between gap-2 border-t pt-2 text-sm md:flex-row">
@@ -153,7 +153,7 @@ function AnimatedContainer({ delay = 0.1, children, ...props }: AnimatedContaine
 				delay,
 				ease: 'expo.out',
 				clearProps: 'clipPath',
-				scrollTrigger: { trigger: el.closest('footer'), start: 'top 75%', once: true },
+				scrollTrigger: { trigger: el.closest('footer'), start: 'top bottom', once: true },
 			})
 		},
 		{ scope: ref },

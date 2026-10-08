@@ -25,7 +25,7 @@ export function Certificates() {
         <div>
           <SectionLabel index="04">Certificados</SectionLabel>
           <h2 data-reveal className="font-display mt-6 max-w-3xl text-6xl leading-[0.9] md:text-8xl">
-            Sempre <span className="text-olive">aprendendo</span>
+            Sempre <span className="text-sage">aprendendo</span>
           </h2>
         </div>
         <div className="flex gap-2">
@@ -89,8 +89,8 @@ function PlaceholderCard() {
         <AwardIcon className="size-10" />
         <span className="font-display tracking-widest">Certificado em breve</span>
       </div>
-      <div className="bg-olive mt-4 h-6 w-2/3 rounded-full" />
-      <div className="bg-mint mt-2 h-4 w-1/3 rounded-full" />
+      <div className="bg-sage mt-4 h-6 w-2/3 rounded-full" />
+      <div className="bg-lilac mt-2 h-4 w-1/3 rounded-full" />
     </div>
   )
 }

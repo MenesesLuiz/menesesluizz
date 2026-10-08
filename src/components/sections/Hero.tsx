@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowDownIcon } from 'lucide-react'
-import { gsap, isLowEndDevice, prefersReducedMotion, useGSAP } from '@/lib/gsap'
+import { isLowEndDevice } from '@/lib/device'
+import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 
 const HeroCanvas = lazy(() => import('./HeroCanvas'))
@@ -56,7 +57,7 @@ export function Hero() {
     <section ref={rootRef} id="inicio" className="relative isolate flex min-h-svh flex-col overflow-hidden">
       <div
         aria-hidden
-        className="bg-graphite absolute inset-0 -z-10"
+        className="bg-ink absolute inset-0 -z-10"
       >
         {showCanvas && (
           <Suspense fallback={null}>
@@ -66,8 +67,8 @@ export function Hero() {
       </div>
 
       <div className="flex flex-1 flex-col justify-center px-4 pt-24 md:px-12">
-        <p data-hero-in className="font-display text-olive bg-graphite mb-4 w-fit py-1 pr-3 text-sm tracking-[0.3em] md:text-base">
-          Desenvolvedor de sites criativos
+        <p data-hero-in className="font-display text-lilac bg-ink mb-4 w-fit py-1 pr-3 text-sm tracking-[0.3em] md:text-base">
+          Desenvolvedor de sistemas
         </p>
         <h1
           aria-label="MenesesLuiz.dev"
@@ -84,7 +85,7 @@ export function Hero() {
                       if (el) charsRef.current[i] = el
                     }}
                     onPointerEnter={() => jump(i)}
-                    className={cn('inline-block origin-bottom cursor-default will-change-transform', i >= DOT_INDEX && 'text-flame')}
+                    className={cn('inline-block origin-bottom cursor-default will-change-transform', i >= DOT_INDEX && 'text-crimson')}
                   >
                     {char}
                   </span>
@@ -96,7 +97,7 @@ export function Hero() {
       </div>
 
       <div data-hero-in className="text-muted-foreground flex items-end justify-end px-4 pb-8 text-sm md:px-12">
-        <a href="#trabalhos" className="hover:text-cream bg-graphite inline-flex items-center gap-2 py-1 pl-3">
+        <a href="#trabalhos" className="hover:text-bone bg-ink inline-flex items-center gap-2 py-1 pl-3">
           Ver trabalhos <ArrowDownIcon className="size-4 animate-bounce" />
         </a>
       </div>

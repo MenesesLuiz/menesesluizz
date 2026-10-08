@@ -12,7 +12,7 @@ const vertexShader = /* glsl */ `
 `
 
 // Curvas de nível de um campo de ruído que se move devagar. Cada pixel recebe exatamente uma cor
-// da paleta (sem mistura nem transparência): grafite de fundo, linhas oliva e laranja perto do cursor.
+// da paleta (sem mistura nem transparência): fundo ink, linhas sage e crimson perto do cursor.
 const fragmentShader = /* glsl */ `
   precision mediump float;
   uniform float uTime;
@@ -81,7 +81,9 @@ export default function HeroCanvas() {
       return // Sem WebGL: o fundo grafite sólido por baixo continua visível.
     }
     // Resolução cheia (até 1,5x): em resolução reduzida o navegador suavizaria as linhas ao ampliar.
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
+    // Em tela de toque fica em 1x: menos da metade dos pixels, e as linhas continuam nítidas no celular.
+    const isTouch = window.matchMedia('(pointer: coarse)').matches
+    renderer.setPixelRatio(isTouch ? 1 : Math.min(window.devicePixelRatio, 1.5))
 
     const scene = new Scene()
     const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1)
@@ -90,9 +92,9 @@ export default function HeroCanvas() {
       uTime: { value: 0 },
       uRes: { value: new Vector2(1, 1) },
       uMouse: { value: new Vector2(0.5, 0.5) },
-      uBase: { value: rgb(0x272932) },
-      uLine: { value: rgb(0xc0d684) },
-      uHot: { value: rgb(0xe53d00) },
+      uBase: { value: rgb(0x050517) },
+      uLine: { value: rgb(0x667761) },
+      uHot: { value: rgb(0xf40000) },
     }
     const material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms })
     scene.add(new Mesh(geometry, material))
