@@ -84,9 +84,9 @@
   -webkit-text-stroke: 1px currentColor;
 }
 
-/* Cards do portfolio: no desktop a largura respeita a altura da tela */
+/* Cards da galeria horizontal: no desktop a largura respeita a altura da tela */
 @media (min-width: 768px) {
-  .project-card {
+  #trabalhos .project-card {
     width: min(60vw, 52rem, calc((100svh - 15rem) * 1.6));
   }
 }

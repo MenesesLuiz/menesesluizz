@@ -84,7 +84,7 @@ export function Work() {
   )
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const number = String(index + 1).padStart(2, '0')
   const Wrapper = project.url ? 'a' : 'div'
 

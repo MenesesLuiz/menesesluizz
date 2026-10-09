@@ -31,9 +31,9 @@ export function Stack() {
   return (
     <section id="stack" className="py-24 md:py-36">
       <div className="px-4 md:px-12">
-        <SectionLabel index="03">Tech stack</SectionLabel>
+        <SectionLabel index="02">Tech stack</SectionLabel>
         <h2 data-reveal className="font-display mt-6 max-w-5xl text-6xl leading-[0.9] md:text-8xl">
-          Ferramentas do <span className="text-lilac">dia a dia</span>
+          Tecnologias e <span className="text-lilac">ferramentas</span>
         </h2>
       </div>
 

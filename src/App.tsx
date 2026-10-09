@@ -3,6 +3,7 @@ import { Certificates } from '@/components/sections/Certificates'
 import { Education } from '@/components/sections/Education'
 import { Hero } from '@/components/sections/Hero'
 import { Nav } from '@/components/sections/Nav'
+import { Projects } from '@/components/sections/Projects'
 import { Stack } from '@/components/sections/Stack'
 import { Work } from '@/components/sections/Work'
 import { StickyFooter } from '@/components/ui/sticky-footer'
@@ -45,9 +46,10 @@ export default function App() {
       <main ref={mainRef} className="bg-background relative z-10">
         <Hero />
         <Work />
-        <Education />
         <Stack />
+        <Projects />
         <Certificates />
+        <Education />
       </main>
       <StickyFooter />
     </>

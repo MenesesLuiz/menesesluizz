@@ -25,7 +25,7 @@ export function Certificates() {
         <div>
           <SectionLabel index="04">Certificados</SectionLabel>
           <h2 data-reveal className="font-display mt-6 max-w-3xl text-6xl leading-[0.9] md:text-8xl">
-            Sempre <span className="text-sage">aprendendo</span>
+            Certificações e <span className="text-sage">cursos</span>
           </h2>
         </div>
         <div className="flex gap-2">

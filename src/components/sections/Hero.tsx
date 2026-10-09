@@ -39,14 +39,14 @@ export function Hero() {
     if (prefersReducedMotion()) return
     charsRef.current.forEach((el, i) => {
       const distance = Math.abs(i - origin)
-      if (distance > 3) return
+      // Letra no ar (ou esperando o atraso) não recomeça: senão o tilt troca de lado no meio do pulo.
+      if (distance > 3 || gsap.getTweensOf(el).length) return
       gsap.to(el, {
         keyframes: [
           { yPercent: -(34 - distance * 8), scaleY: 1.06, rotate: (i - origin) * 3, duration: 0.22, ease: 'power2.out' },
           { yPercent: 0, scaleY: 1, rotate: 0, duration: 0.6, ease: 'bounce.out' },
         ],
         delay: distance * 0.05,
-        overwrite: 'auto', // interrompe só o pulo anterior, sem cortar o resto da entrada
       })
     })
   })

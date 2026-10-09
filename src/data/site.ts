@@ -5,9 +5,10 @@
 
 export const navLinks = [
   { title: 'Trabalhos', href: '#trabalhos' },
-  { title: 'Formação', href: '#formacao' },
   { title: 'Stack', href: '#stack' },
+  { title: 'Projetos', href: '#projetos' },
   { title: 'Certificados', href: '#certificados' },
+  { title: 'Formação', href: '#formacao' },
   { title: 'Contato', href: '#contato' },
 ]
 
@@ -28,6 +29,13 @@ export const projects: Project[] = [
   { title: 'Projeto 02', category: 'Landing page', year: '2026', tags: ['React', 'Tailwind'], accent: 'sage' },
   { title: 'Projeto 03', category: 'Portfolio criativo', year: '2026', tags: ['three.js', 'GSAP'], accent: 'lilac' },
   { title: 'Projeto 04', category: 'E-commerce', year: '2026', tags: ['React', 'TypeScript'], accent: 'bone' },
+]
+
+/** Seção Projetos: exatamente 3 cards. */
+export const sideProjects: Project[] = [
+  { title: 'Projeto A', category: 'Sistema web', year: '2026', tags: ['React', 'Node.js'], accent: 'lilac' },
+  { title: 'Projeto B', category: 'Automação', year: '2026', tags: ['Python'], accent: 'crimson' },
+  { title: 'Projeto C', category: 'Experimento', year: '2026', tags: ['three.js'], accent: 'sage' },
 ]
 
 export const education = [
