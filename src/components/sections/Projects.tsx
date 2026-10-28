@@ -4,10 +4,10 @@ import { ProjectCard } from './Work'
 
 export function Projects() {
   return (
-    <section id="projetos" className="px-4 pb-24 md:px-12 md:pb-36">
-      <SectionLabel index="03">Projetos</SectionLabel>
+    <section id="projetos" className="relative isolate px-4 pb-24 md:px-12 md:pb-36">
+      <SectionLabel index={3}>Projetos</SectionLabel>
       <h2 data-reveal className="font-display mt-6 max-w-5xl text-6xl leading-[0.9] md:text-8xl">
-        Projetos <span className="text-crimson">autorais</span>
+        Projetos <span className="text-beni">autorais</span>
       </h2>
       <p data-reveal className="text-muted-foreground mt-6 max-w-lg text-base md:text-lg">
         Sistemas e experimentos que construo por conta própria.

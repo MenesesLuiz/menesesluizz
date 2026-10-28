@@ -23,40 +23,40 @@ export function Education() {
   )
 
   return (
-    <section ref={rootRef} id="formacao" className="bg-bone text-ink px-4 py-24 md:px-12 md:py-36">
-      <SectionLabel index="05">Formação</SectionLabel>
+    <section ref={rootRef} id="formacao" className="bg-kinari text-sumi relative isolate px-4 py-24 md:px-12 md:py-36">
+      <SectionLabel index={5}>Formação</SectionLabel>
       <h2 data-reveal className="font-display mt-6 max-w-3xl text-6xl leading-[0.9] md:text-8xl">
-        Formação <span className="text-crimson">acadêmica</span>
+        Formação <span className="text-beni">acadêmica</span>
       </h2>
 
       <ol className="mt-16 md:mt-24">
         {education.map((item) => (
           <li key={item.course} className="group relative">
-            <div data-line aria-hidden className="bg-ink h-px origin-left" />
+            <div data-line aria-hidden className="bg-sumi h-px origin-left" />
             <div className="grid gap-4 py-10 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-10 md:py-14">
               <p
                 data-reveal
-                className="font-display text-outline text-ink group-hover:text-crimson text-5xl whitespace-nowrap md:text-6xl lg:text-8xl"
+                className="font-display text-outline text-sumi group-hover:text-beni text-5xl whitespace-nowrap md:text-6xl lg:text-8xl"
               >
                 {item.period}
               </p>
               <div data-reveal>
                 <h3 className="font-display text-4xl md:text-5xl">{item.course}</h3>
-                <p className="text-ink mt-2 text-base md:text-lg">
+                <p className="text-sumi mt-2 text-base md:text-lg">
                   <abbr title={item.institutionFull} className="font-semibold no-underline">
                     {item.institution}
                   </abbr>{' '}
                   · {item.institutionFull}
                 </p>
               </div>
-              <p data-reveal className="font-display bg-ink text-bone w-fit rounded-full px-4 py-1.5 text-sm tracking-widest">
+              <p data-reveal className="font-display bg-sumi text-kinari w-fit rounded-full px-4 py-1.5 text-sm tracking-widest">
                 Em andamento
               </p>
             </div>
           </li>
         ))}
       </ol>
-      <div data-line aria-hidden className="bg-ink h-px origin-left" />
+      <div data-line aria-hidden className="bg-sumi h-px origin-left" />
     </section>
   )
 }

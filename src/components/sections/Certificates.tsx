@@ -20,12 +20,12 @@ export function Certificates() {
   const items: (Certificate | null)[] = certificates.length ? certificates : Array(PLACEHOLDERS).fill(null)
 
   return (
-    <section id="certificados" className="pb-32 md:pb-44">
+    <section id="certificados" className="relative isolate pb-32 md:pb-44">
       <div className="flex flex-wrap items-end justify-between gap-6 px-4 md:px-12">
         <div>
-          <SectionLabel index="04">Certificados</SectionLabel>
+          <SectionLabel index={4}>Certificados</SectionLabel>
           <h2 data-reveal className="font-display mt-6 max-w-3xl text-6xl leading-[0.9] md:text-8xl">
-            Certificações e <span className="text-sage">cursos</span>
+            Certificações e <span className="text-beni">cursos</span>
           </h2>
         </div>
         <div className="flex gap-2">
@@ -89,8 +89,8 @@ function PlaceholderCard() {
         <AwardIcon className="size-10" />
         <span className="font-display tracking-widest">Certificado em breve</span>
       </div>
-      <div className="bg-sage mt-4 h-6 w-2/3 rounded-full" />
-      <div className="bg-lilac mt-2 h-4 w-1/3 rounded-full" />
+      <div className="bg-ai mt-4 h-6 w-2/3 rounded-full" />
+      <div className="bg-nezumi mt-2 h-4 w-1/3 rounded-full" />
     </div>
   )
 }

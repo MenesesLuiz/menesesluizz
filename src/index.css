@@ -23,33 +23,43 @@
   src: url('/fonts/k2d-600.woff2') format('woff2');
 }
 
-/* Paleta: https://coolors.co/050517-f40000-667761-eae1df-e3d8f1 */
+/* Fonte de caligrafia (pincel) só com os caracteres japoneses usados no site (gerada por npm run font:jp). */
+@font-face {
+  font-family: 'Yuji Boku';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/yuji-boku-jp.woff2') format('woff2');
+}
+
+/* Paleta "Noite em Tóquio" (2026-10-09): cores tradicionais japonesas, sempre sólidas.
+   sumi 墨 (nanquim), kinari 生成 (papel cru), nezumi 鼠 (cinza), ai 藍 (índigo), beni 紅 (vermelho da higanbana). */
 @theme {
-  --color-ink: #050517;
-  --color-bone: #eae1df;
-  --color-lilac: #e3d8f1;
-  --color-sage: #667761;
-  --color-crimson: #f40000;
+  --color-sumi: #161616;
+  --color-kinari: #f2ecdf;
+  --color-nezumi: #9a958c;
+  --color-ai: #22375a;
+  --color-beni: #d7261e;
 
   --font-display: 'Staatliches', 'Impact', 'Arial Narrow', sans-serif;
   --font-sans: 'K2D', system-ui, sans-serif;
+  --font-jp: 'Yuji Boku', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
 
   /* Tokens no padrão shadcn. Regra: só as 5 cores da paleta, sem transparência. */
-  --color-background: #050517;
-  --color-foreground: #eae1df;
-  --color-muted: #050517;
-  --color-muted-foreground: #e3d8f1;
-  --color-border: #eae1df;
-  --color-input: #eae1df;
-  --color-ring: #f40000;
-  --color-primary: #f40000;
-  --color-primary-foreground: #eae1df;
-  --color-secondary: #667761;
-  --color-secondary-foreground: #050517;
-  --color-accent: #eae1df;
-  --color-accent-foreground: #050517;
-  --color-destructive: #f40000;
-  --color-destructive-foreground: #eae1df;
+  --color-background: #161616;
+  --color-foreground: #f2ecdf;
+  --color-muted: #161616;
+  --color-muted-foreground: #9a958c;
+  --color-border: #9a958c;
+  --color-input: #f2ecdf;
+  --color-ring: #d7261e;
+  --color-primary: #d7261e;
+  --color-primary-foreground: #f2ecdf;
+  --color-secondary: #22375a;
+  --color-secondary-foreground: #f2ecdf;
+  --color-accent: #f2ecdf;
+  --color-accent-foreground: #161616;
+  --color-destructive: #d7261e;
+  --color-destructive-foreground: #f2ecdf;
 }
 
 @layer base {
@@ -68,12 +78,12 @@
   }
 
   ::selection {
-    background: var(--color-crimson);
-    color: var(--color-bone);
+    background: var(--color-beni);
+    color: var(--color-kinari);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-crimson);
+    outline: 2px solid var(--color-beni);
     outline-offset: 3px;
   }
 }

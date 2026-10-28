@@ -21,21 +21,21 @@ export interface Project {
   url?: string
   /** Print do site (ex.: /projetos/ritmostudio.webp). Sem imagem, usa a prévia gerada. */
   image?: string
-  accent: 'sage' | 'lilac' | 'crimson' | 'bone'
+  accent: 'ai' | 'nezumi' | 'beni' | 'kinari'
 }
 
 export const projects: Project[] = [
-  { title: 'Projeto 01', category: 'Site institucional', year: '2026', tags: ['React', 'GSAP', 'Lenis'], accent: 'crimson' },
-  { title: 'Projeto 02', category: 'Landing page', year: '2026', tags: ['React', 'Tailwind'], accent: 'sage' },
-  { title: 'Projeto 03', category: 'Portfolio criativo', year: '2026', tags: ['three.js', 'GSAP'], accent: 'lilac' },
-  { title: 'Projeto 04', category: 'E-commerce', year: '2026', tags: ['React', 'TypeScript'], accent: 'bone' },
+  { title: 'Projeto 01', category: 'Site institucional', year: '2026', tags: ['React', 'GSAP', 'Lenis'], accent: 'beni' },
+  { title: 'Projeto 02', category: 'Landing page', year: '2026', tags: ['React', 'Tailwind'], accent: 'ai' },
+  { title: 'Projeto 03', category: 'Portfolio criativo', year: '2026', tags: ['three.js', 'GSAP'], accent: 'nezumi' },
+  { title: 'Projeto 04', category: 'E-commerce', year: '2026', tags: ['React', 'TypeScript'], accent: 'kinari' },
 ]
 
 /** Seção Projetos: exatamente 3 cards. */
 export const sideProjects: Project[] = [
-  { title: 'Projeto A', category: 'Sistema web', year: '2026', tags: ['React', 'Node.js'], accent: 'lilac' },
-  { title: 'Projeto B', category: 'Automação', year: '2026', tags: ['Python'], accent: 'crimson' },
-  { title: 'Projeto C', category: 'Experimento', year: '2026', tags: ['three.js'], accent: 'sage' },
+  { title: 'Projeto A', category: 'Sistema web', year: '2026', tags: ['React', 'Node.js'], accent: 'nezumi' },
+  { title: 'Projeto B', category: 'Automação', year: '2026', tags: ['Python'], accent: 'beni' },
+  { title: 'Projeto C', category: 'Experimento', year: '2026', tags: ['three.js'], accent: 'ai' },
 ]
 
 export const education = [

@@ -5,6 +5,7 @@ import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './brand-icons'
 import { Button } from './button'
+import { Kanji } from './kanji'
 
 // Baseado no sticky-footer do 21st.dev. A animação de entrada, que usava o pacote
 // 'motion', foi refeita com GSAP, e os brilhos radiais e o desfoque saíram: o site usa só cores sólidas.
@@ -33,13 +34,21 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 		>
 			<div className="fixed bottom-0 h-(--footer-h) w-full">
 				<div className="sticky-footer-inner sticky h-full overflow-y-auto">
-					<div className="relative flex size-full flex-col justify-between gap-5 border-t px-4 py-8 md:px-12">
+					<div className="bg-beni text-kinari relative flex size-full flex-col justify-between gap-5 overflow-hidden px-4 py-8 md:px-12">
+						{/* Higanbana índigo de caule curvo no espaço vazio à direita; o caule desce para fora da borda. Fica atrás do conteúdo (vem antes no DOM). */}
+						<img
+							src="/hero/higanbana-ai-curva.svg"
+							alt=""
+							aria-hidden
+							decoding="async"
+							className="pointer-events-none absolute -right-[12%] -bottom-[87%] hidden h-[170%] max-w-none select-none xl:block"
+						/>
 						<div className="relative mt-10 grid grid-cols-2 gap-8 md:flex md:flex-row xl:mt-0">
 							<AnimatedContainer className="col-span-2 w-full max-w-sm space-y-4 md:min-w-2xs">
 								<p className="font-display text-3xl tracking-wide">
-									ML<span className="text-crimson">.</span>dev
+									ML<span className="text-sumi">.</span>dev
 								</p>
-								<p className="text-muted-foreground mt-8 text-sm md:mt-0">
+								<p className="mt-8 text-sm md:mt-0">
 									Sites criativos, rápidos e leves, feitos para funcionar bem
 									em qualquer aparelho. Aberto a projetos freelance.
 								</p>
@@ -50,7 +59,7 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 											asChild
 											size="icon"
 											variant="outline"
-											className="hover:text-crimson size-8"
+											className="hover:text-beni size-8"
 										>
 											<a
 												href={link.href}
@@ -71,17 +80,17 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 									className="w-full"
 								>
 									<div>
-										<h3 className="font-display text-crimson text-sm tracking-widest uppercase">
+										<h3 className="font-display text-sumi text-sm tracking-widest uppercase">
 											{group.label}
 										</h3>
-										<ul className="text-muted-foreground mt-4 space-y-2 text-sm md:text-xs lg:text-sm">
+										<ul className="mt-4 space-y-2 text-sm md:text-xs lg:text-sm">
 											{group.links.map((link) => (
 												<li key={link.title}>
 													<a
 														href={link.href}
 														target={link.href.startsWith('http') ? '_blank' : undefined}
 														rel="noreferrer"
-														className="hover:text-bone inline-flex items-center"
+														className="hover:text-sumi inline-flex items-center"
 													>
 														{link.icon && <link.icon className="me-1 size-4" />}
 														{link.title}
@@ -93,17 +102,24 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 								</AnimatedContainer>
 							))}
 						</div>
-						<AnimatedContainer delay={0.3} className="relative">
+						<AnimatedContainer delay={0.3} className="relative flex items-end justify-center gap-4 md:gap-8">
+							<Kanji text="進歩" className="text-sumi text-[13vw] md:text-[9vw]" />
 							<p
 								aria-hidden
-								className="font-display text-bone text-center text-[15.5vw] leading-[0.8] select-none md:text-[12.5vw]"
+								className="font-display text-kinari text-center text-[11vw] leading-[0.8] select-none md:text-[9.5vw]"
 							>
-								MenesesLuiz<span className="text-crimson">.dev</span>
+								MenesesLuiz<span className="text-sumi">.dev</span>
 							</p>
 						</AnimatedContainer>
-						<div className="text-muted-foreground relative flex flex-col items-center justify-between gap-2 border-t pt-2 text-sm md:flex-row">
+						<div className="relative flex flex-col items-center justify-between gap-2 border-t border-kinari pt-2 text-sm md:flex-row">
 							<p>© {year} MenesesLuiz.dev. Todos os direitos reservados.</p>
-							<p>Feito com React, GSAP, Lenis e three.js</p>
+							<p>
+								Feito com React, GSAP e Lenis · Traços dos kanji:{' '}
+								<a href="https://kanjivg.tagaini.net" target="_blank" rel="noreferrer" className="underline">
+									KanjiVG
+								</a>{' '}
+								(CC BY-SA 3.0)
+							</p>
 						</div>
 					</div>
 				</div>
