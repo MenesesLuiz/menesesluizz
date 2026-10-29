@@ -35,13 +35,13 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 			<div className="fixed bottom-0 h-(--footer-h) w-full">
 				<div className="sticky-footer-inner sticky h-full overflow-y-auto">
 					<div className="bg-beni text-kinari relative flex size-full flex-col justify-between gap-5 overflow-hidden px-4 py-8 md:px-12">
-						{/* Higanbana índigo de caule curvo no espaço vazio à direita; o caule desce para fora da borda. Fica atrás do conteúdo (vem antes no DOM). */}
+						{/* Higanbana índigo no espaço vazio à direita: o caule nasce na borda de baixo e a flor se inclina com ele. O SVG tem a altura do footer e a flor inteira, alinhada à margem direita. Fica atrás do conteúdo (vem antes no DOM). */}
 						<img
 							src="/hero/higanbana-ai-curva.svg"
 							alt=""
 							aria-hidden
 							decoding="async"
-							className="pointer-events-none absolute -right-[12%] -bottom-[87%] hidden h-[170%] max-w-none select-none xl:block"
+							className="pointer-events-none absolute right-12 bottom-0 hidden h-full max-w-none select-none xl:block"
 						/>
 						<div className="relative mt-10 grid grid-cols-2 gap-8 md:flex md:flex-row xl:mt-0">
 							<AnimatedContainer className="col-span-2 w-full max-w-sm space-y-4 md:min-w-2xs">
