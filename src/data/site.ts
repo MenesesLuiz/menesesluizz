@@ -24,6 +24,8 @@ export interface Project {
   url?: string
   /** Print do site (ex.: /projetos/ritmostudio.webp). Sem imagem, usa a prévia gerada. */
   image?: string
+  /** Capa animada (ProjectCovers.tsx), usada quando não há print. */
+  cover?: 'chatpay' | 'context-keeper' | 'honeypot'
   accent: 'ai' | 'nezumi' | 'beni' | 'kinari'
 }
 
@@ -44,6 +46,7 @@ export const sideProjects: Project[] = [
     description:
       'LLM local que aciona sozinho 4 ferramentas de um servidor MCP: catálogo, intenção de compra, compra e histórico. Pix ou cartão com transação atômica, checagem de limite e isolamento de sessão; autenticação com JWT e Argon2.',
     url: 'https://github.com/MenesesLuiz/Chatbot-pagamentos-MCP',
+    cover: 'chatpay',
     accent: 'beni',
   },
   {
@@ -54,6 +57,7 @@ export const sideProjects: Project[] = [
     description:
       'Memória persistente para agentes de IA: base local que a IA carrega e atualiza sozinha, com hooks que recarregam o contexto após compactação e carregamento em camadas para economizar tokens.',
     url: 'https://github.com/MenesesLuiz/Context-Keeper',
+    cover: 'context-keeper',
     accent: 'ai',
   },
   {
@@ -63,6 +67,7 @@ export const sideProjects: Project[] = [
     tags: ['Python', 'AWS EC2', 'MySQL', 'Linux'],
     description: 'Sensor TCP em EC2 que registra conexões no MySQL, como serviço systemd e com permissão mínima no banco.',
     url: 'https://github.com/MenesesLuiz/HoneyPotTCP-AWS',
+    cover: 'honeypot',
     accent: 'nezumi',
   },
 ]

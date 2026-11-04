@@ -3,6 +3,7 @@ import { ArrowUpRightIcon } from 'lucide-react'
 import { projects, type Project } from '@/data/site'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
+import { ProjectCover } from './ProjectCovers'
 import { SectionLabel } from './SectionLabel'
 
 const accentBg: Record<Project['accent'], string> = {
@@ -103,6 +104,8 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               decoding="async"
               className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
+          ) : project.cover ? (
+            <ProjectCover name={project.cover} className={accentBg[project.accent]} />
           ) : (
             <MockPreview number={number} accent={project.accent} />
           )}
