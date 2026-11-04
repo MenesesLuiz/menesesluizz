@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Certificates } from '@/components/sections/Certificates'
 import { Education } from '@/components/sections/Education'
+import { Experience } from '@/components/sections/Experience'
 import { Hero } from '@/components/sections/Hero'
 import { Nav } from '@/components/sections/Nav'
 import { Projects } from '@/components/sections/Projects'
@@ -48,6 +49,7 @@ export default function App() {
         <Work />
         <Stack />
         <Projects />
+        <Experience />
         <Certificates />
         <Education />
       </main>

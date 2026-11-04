@@ -123,14 +123,17 @@
 }
 
 /* Footer revelado por baixo do conteúdo */
-.sticky-footer {
-  --footer-h: 620px;
-  height: var(--footer-h);
-}
-
+/* Os kanji (dois empilhados, 9vw cada) crescem com a largura; a altura acompanha para não cortar o título em telas largas. */
 @media (min-width: 768px) {
   .sticky-footer {
-    --footer-h: 560px;
+    --footer-h: max(560px, calc(18vw + 400px));
+    height: var(--footer-h);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sticky-footer {
+    --footer-h: max(560px, calc(18vw + 360px));
   }
 }
 

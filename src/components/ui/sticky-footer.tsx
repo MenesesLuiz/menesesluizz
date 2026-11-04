@@ -3,7 +3,7 @@ import { MailIcon } from 'lucide-react'
 import { contacts, navLinks } from '@/data/site'
 import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from './brand-icons'
+import { GithubIcon, LinkedinIcon } from './brand-icons'
 import { Button } from './button'
 import { Kanji } from './kanji'
 
@@ -32,8 +32,9 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 			style={{ clipPath: 'polygon(0% 0, 100% 0%, 100% 100%, 0 100%)' }}
 			{...props}
 		>
-			<div className="fixed bottom-0 h-(--footer-h) w-full">
-				<div className="sticky-footer-inner sticky h-full overflow-y-auto">
+			{/* No celular o conteúdo é mais alto que a tela, então o footer fica no fluxo normal; a revelação por baixo vale a partir de md. */}
+			<div className="bottom-0 w-full md:fixed md:h-(--footer-h)">
+				<div className="sticky-footer-inner h-full md:sticky md:overflow-y-auto">
 					<div className="bg-beni text-kinari relative flex size-full flex-col justify-between gap-5 overflow-hidden px-4 py-8 md:px-12">
 						{/* Higanbana índigo no espaço vazio à direita: o caule nasce na borda de baixo e a flor se inclina com ele. O SVG tem a altura do footer e a flor inteira, alinhada à margem direita. Fica atrás do conteúdo (vem antes no DOM). */}
 						<img
@@ -135,7 +136,6 @@ const socialLinks: FooterLink[] = [
 	{ title: 'GitHub', href: orPlaceholder(contacts.github), icon: GithubIcon },
 	{ title: 'LinkedIn', href: orPlaceholder(contacts.linkedin), icon: LinkedinIcon },
 	{ title: 'E-mail', href: contacts.email ? `mailto:${contacts.email}` : '#contato', icon: MailIcon },
-	{ title: 'WhatsApp', href: contacts.whatsapp ? `https://wa.me/${contacts.whatsapp}` : '#contato', icon: WhatsappIcon },
 ]
 
 const footerLinkGroups: FooterLinkGroup[] = [

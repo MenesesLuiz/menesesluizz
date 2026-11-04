@@ -1,7 +1,13 @@
 import type { CSSProperties } from 'react'
 import type { BrandIcon } from '@/data/brand-icons'
 import {
+  siAstro,
+  siAws,
+  siClaude,
   siCss,
+  siDocker,
+  siExpress,
+  siFastapi,
   siFigma,
   siGit,
   siGithub,
@@ -9,13 +15,20 @@ import {
   siHtml5,
   siJavascript,
   siLinux,
+  siMcp,
+  siMongodb,
+  siMysql,
   siNextdotjs,
   siNodedotjs,
+  siOllama,
+  siPostgresql,
   siPython,
   siReact,
+  siSqlite,
   siTailwindcss,
   siThreedotjs,
   siTypescript,
+  siVercel,
   siVite,
 } from '@/data/brand-icons'
 import { SimpleIconSvg } from '@/components/ui/brand-icons'
@@ -26,6 +39,7 @@ import { SectionLabel } from './SectionLabel'
 const rows: { icons: BrandIcon[]; reverse?: boolean; duration: string }[] = [
   { icons: [siReact, siTypescript, siJavascript, siHtml5, siCss, siTailwindcss, siVite, siNextdotjs], duration: '38s' },
   { icons: [siGsap, siThreedotjs, siNodedotjs, siGit, siGithub, siFigma, siLinux, siPython], duration: '44s', reverse: true },
+  { icons: [siFastapi, siExpress, siPostgresql, siMysql, siMongodb, siSqlite, siDocker, siAws, siVercel, siAstro, siOllama, siClaude, siMcp], duration: '60s' },
 ]
 
 export function Stack() {

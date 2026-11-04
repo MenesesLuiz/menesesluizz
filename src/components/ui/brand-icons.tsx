@@ -1,5 +1,5 @@
 import type { BrandIcon } from '@/data/brand-icons'
-import { siGithub, siWhatsapp } from '@/data/brand-icons'
+import { siGithub } from '@/data/brand-icons'
 
 type IconProps = { className?: string }
 
@@ -13,8 +13,6 @@ export function SimpleIconSvg({ icon, className }: IconProps & { icon: BrandIcon
 }
 
 export const GithubIcon = (props: IconProps) => <SimpleIconSvg icon={siGithub} {...props} />
-
-export const WhatsappIcon = (props: IconProps) => <SimpleIconSvg icon={siWhatsapp} {...props} />
 
 // O simple-icons removeu o LinkedIn, então o path fica aqui.
 export function LinkedinIcon({ className }: IconProps) {

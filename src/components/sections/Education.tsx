@@ -24,7 +24,7 @@ export function Education() {
 
   return (
     <section ref={rootRef} id="formacao" className="bg-kinari text-sumi relative isolate px-4 py-24 md:px-12 md:py-36">
-      <SectionLabel index={5}>Formação</SectionLabel>
+      <SectionLabel index={6}>Formação</SectionLabel>
       <h2 data-reveal className="font-display mt-6 max-w-3xl text-6xl leading-[0.9] md:text-8xl">
         Formação <span className="text-beni">acadêmica</span>
       </h2>
