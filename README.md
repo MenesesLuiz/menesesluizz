@@ -1,32 +1,22 @@
-# React + TypeScript + Vite
+# Portfólio · Luiz Meneses
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Meu site pessoal: os sites que desenvolvi, projetos de IA e segurança, experiência, certificados e formação.
 
-Currently, two official plugins are available:
+**No ar:** [menesesluizz.vercel.app](https://menesesluizz.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+React 19, TypeScript, Vite, Tailwind CSS, GSAP, Lenis (rolagem suave) e three.js. Deploy na Vercel.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Rodar localmente
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Outros comandos: `npm run build`, `npm run lint` e `npm test`.
+
+## Onde editar
+
+Todo o conteúdo (textos, projetos, experiência, certificados e contatos) fica em [`src/data/site.ts`](src/data/site.ts). As seções estão em `src/components/sections/`.
