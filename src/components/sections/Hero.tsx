@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowDownIcon } from 'lucide-react'
 import { Higanbana } from '@/components/ui/illustrations'
-import { HeroKatana } from '@/components/ui/katana'
+import { HeroManeki } from '@/components/ui/maneki'
 import { Kanji, STROKE_TIME, type KanjiInk } from '@/components/ui/kanji'
 import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
 import { cn } from '@/lib/utils'
@@ -71,10 +71,9 @@ export function Hero() {
       <Higanbana />
 
       <div className="flex flex-1 flex-col items-center justify-center px-4 pt-28 pb-16 text-center md:px-12">
-        {/* A katana fica fora do fluxo, logo acima da linha de apoio: o título continua no mesmo lugar. O quadro tem a
-            largura da tela porque, antes de embainhar, a espada recua para a esquerda da bainha. */}
+        {/* O gato fica fora do fluxo, logo acima da linha de apoio: o título continua no mesmo lugar. */}
         <div className="relative">
-          <HeroKatana data-hero-in className="absolute bottom-full left-1/2 mb-1 h-[min(22svh,40vw)] w-screen -translate-x-1/2" />
+          <HeroManeki data-hero-in className="absolute bottom-full left-1/2 mb-1 size-[min(26svh,46vw)] -translate-x-1/2" />
         </div>
         <p data-hero-in className="font-display text-nezumi mb-3 text-sm tracking-[0.3em] md:text-base">
           Desenvolvedor de sistemas

@@ -1,18 +1,12 @@
 import type { CSSProperties } from 'react'
 import type { BrandIcon } from '@/data/brand-icons'
 import {
-  siAstro,
   siAws,
   siClaude,
-  siCss,
   siDocker,
-  siExpress,
-  siFastapi,
-  siFigma,
   siGit,
   siGithub,
   siGsap,
-  siHtml5,
   siJavascript,
   siLinux,
   siMcp,
@@ -25,11 +19,9 @@ import {
   siPython,
   siReact,
   siSqlite,
-  siTailwindcss,
   siThreedotjs,
   siTypescript,
   siVercel,
-  siVite,
 } from '@/data/brand-icons'
 import { SimpleIconSvg } from '@/components/ui/brand-icons'
 import { SectionLabel } from './SectionLabel'
@@ -37,9 +29,8 @@ import { SectionLabel } from './SectionLabel'
 
 // Para mudar o stack, troque os ícones aqui (adicione novos em data/brand-icons.ts).
 const rows: { icons: BrandIcon[]; reverse?: boolean; duration: string }[] = [
-  { icons: [siReact, siTypescript, siJavascript, siHtml5, siCss, siTailwindcss, siVite, siNextdotjs], duration: '38s' },
-  { icons: [siGsap, siThreedotjs, siNodedotjs, siGit, siGithub, siFigma, siLinux, siPython], duration: '44s', reverse: true },
-  { icons: [siFastapi, siExpress, siPostgresql, siMysql, siMongodb, siSqlite, siDocker, siAws, siVercel, siAstro, siOllama, siClaude, siMcp], duration: '60s' },
+  { icons: [siReact, siTypescript, siJavascript, siNextdotjs, siNodedotjs, siPython, siGsap, siThreedotjs, siGit, siGithub], duration: '95s' },
+  { icons: [siPostgresql, siMysql, siMongodb, siSqlite, siDocker, siAws, siVercel, siLinux, siOllama, siClaude, siMcp], duration: '105s', reverse: true },
 ]
 
 export function Stack() {
@@ -60,12 +51,12 @@ export function Stack() {
               data-reverse={row.reverse || undefined}
               style={{ '--marquee-duration': row.duration } as CSSProperties}
             >
-              {/* A lista aparece duas vezes para o loop não ter emenda. */}
-              {[0, 1].map((copy) =>
+              {/* A lista aparece quatro vezes: o loop anda meia faixa (duas cópias), que precisa ser mais larga que a tela (cobre até ~4.500 px de CSS). */}
+              {[0, 1, 2, 3].map((copy) =>
                 row.icons.map((icon) => (
                   <li
                     key={`${copy}-${icon.slug}`}
-                    aria-hidden={copy === 1 || undefined}
+                    aria-hidden={copy > 0 || undefined}
                     className="group hover:border-beni mr-4 flex shrink-0 items-center gap-4 rounded-full border px-6 py-4 md:mr-6 md:px-8 md:py-5"
                   >
                     <SimpleIconSvg icon={icon} className="text-kinari group-hover:text-beni size-7 md:size-9" />

@@ -120,6 +120,11 @@ export function StickyFooter({ className, ...props }: StickyFooterProps) {
 									KanjiVG
 								</a>{' '}
 								(CC BY-SA 3.0)
+								{' '}· Maneki-neko:{' '}
+								<a href="https://sketchfab.com/3d-models/maneki-neko-170f632b9b294fdabc660ba91894c10a" target="_blank" rel="noreferrer" className="underline">
+									Ramujiro
+								</a>{' '}
+								(CC BY 4.0)
 							</p>
 						</div>
 					</div>

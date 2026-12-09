@@ -1,6 +1,5 @@
 /**
  * Conteúdo do site. Para trocar textos, projetos e contatos, edite só este arquivo.
- * TODO: preencher os trabalhos reais (projects).
  */
 
 export const navLinks = [
@@ -30,10 +29,46 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  { title: 'Projeto 01', category: 'Site institucional', year: '2026', tags: ['React', 'GSAP', 'Lenis'], accent: 'beni' },
-  { title: 'Projeto 02', category: 'Landing page', year: '2026', tags: ['React', 'Tailwind'], accent: 'ai' },
-  { title: 'Projeto 03', category: 'Portfolio criativo', year: '2026', tags: ['three.js', 'GSAP'], accent: 'nezumi' },
-  { title: 'Projeto 04', category: 'E-commerce', year: '2026', tags: ['React', 'TypeScript'], accent: 'kinari' },
+  {
+    title: 'RitmoStudio',
+    category: 'Produtora audiovisual',
+    year: '2026',
+    tags: ['Next.js', 'GSAP', 'Lenis'],
+    description: 'Site em três idiomas para uma produtora de aftermovies e live sets, com página de vídeos e galeria de fotos.',
+    url: 'https://ritmostudionew.vercel.app/',
+    image: '/projetos/ritmostudio.webp',
+    accent: 'beni',
+  },
+  {
+    title: 'OHMS Engenharia',
+    category: 'Site institucional',
+    year: '2026',
+    tags: ['Astro', 'GSAP', 'Lenis', 'three.js'],
+    description: 'Site de empresa de engenharia, com vídeo no hero, páginas de serviços e cadastro de currículos.',
+    url: 'https://ohmsengenharia.vercel.app/',
+    image: '/projetos/ohms.webp',
+    accent: 'ai',
+  },
+  {
+    title: 'Biomédica Belém',
+    category: 'Site institucional',
+    year: '2026',
+    tags: ['Next.js', 'React'],
+    description: 'Site de fornecedora de produtos e serviços para laboratórios, com catálogo de produtos e parceiros.',
+    url: 'https://www.biomedica.bio.br/',
+    image: '/projetos/biomedica.webp',
+    accent: 'nezumi',
+  },
+  {
+    title: 'Clinical Distribuidora',
+    category: 'Site institucional',
+    year: '2025',
+    tags: ['Next.js', 'React'],
+    description: 'Site de distribuidora de produtos e equipamentos para laboratórios de análises clínicas no Pará e no Amapá.',
+    url: 'https://www.clinicaldistribuidora.com.br/',
+    image: '/projetos/clinical.webp',
+    accent: 'kinari',
+  },
 ]
 
 /** Seção Projetos: exatamente 3 cards. */
@@ -73,7 +108,7 @@ export const sideProjects: Project[] = [
 ]
 
 export const summary =
-  'Estudante de Engenharia de Software (UEPA) e de Defesa Cibernética (FIAP), estagiário no programa de fellowship em Agentic Payments da Compass UOL (AI/R), onde desenvolvo agentes de IA com LLMs, MCP e AWS. Construo e integro soluções de software com IA de ponta a ponta, com foco em agentes seguros, auditáveis e conectados a sistemas reais, usando Python, TypeScript e mentalidade AI-first. De Parauapebas, PA; inglês avançado.'
+  'Estudante de Engenharia de Software (UEPA) e de Defesa Cibernética (FIAP), estagiário no programa de fellowship em Agentic Payments da Compass UOL (AI/R), onde desenvolvo agentes de IA com LLMs, MCP e AWS. Construo e integro soluções de software com IA de ponta a ponta, com foco em agentes seguros, auditáveis e conectados a sistemas reais, usando Python, TypeScript e mentalidade AI-first. Inglês avançado.'
 
 export const experience = [
   {
@@ -135,7 +170,7 @@ export const certificates: Certificate[] = [
     title: 'Aprenda a programar em Python com Orientação a Objetos',
     issuer: 'Alura',
     year: '2025',
-    image: '/certificados/alura.png',
+    image: '/certificados/alura.jpg',
     url: 'https://cursos.alura.com.br/degree/certificate/cb7a614c-1728-4a38-a7ba-53c746988781',
   },
   {

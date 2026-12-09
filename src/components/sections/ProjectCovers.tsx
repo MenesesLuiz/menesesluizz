@@ -12,19 +12,23 @@ type Build = (tl: gsap.core.Timeline) => void
 
 const HIDDEN: CSSProperties = { visibility: 'hidden' }
 
-function useCoverLoop(build: Build) {
+function useCoverAnimation(build: Build) {
   const ref = useRef<SVGSVGElement>(null)
 
   useGSAP(
     () => {
       if (prefersReducedMotion() || isLowEndDevice()) return
-      const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 2.4 })
+      const tl = gsap.timeline({ paused: true })
       build(tl)
-      // Fora da tela o loop fica parado, para não gastar bateria.
-      const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) tl.play()
-        else tl.pause()
-      })
+      // Roda uma vez, quando a capa aparece bem na tela, e fica parada no último quadro.
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return
+          tl.play()
+          observer.disconnect()
+        },
+        { threshold: 0.5 },
+      )
       observer.observe(ref.current!)
       return () => observer.disconnect()
     },
@@ -73,7 +77,7 @@ const TOOLS = [
 ]
 
 function ChatPayCover({ className }: { className?: string }) {
-  const ref = useCoverLoop((tl) => {
+  const ref = useCoverAnimation((tl) => {
     tl.fromTo('.user', { scale: 0, transformOrigin: '100% 100%' }, { scale: 1, duration: 0.35, ease: 'back.out(1.6)' }, 0.2)
     show(tl, '.user .ch', 0.5, 0.03)
     tl.fromTo('.bot', { scale: 0, transformOrigin: '0% 0%' }, { scale: 1, duration: 0.35, ease: 'back.out(1.3)' }, 1.3)
@@ -135,7 +139,7 @@ const BAR_WIDTH = 292
 const BAR_LOW = 41
 
 function ContextKeeperCover({ className }: { className?: string }) {
-  const ref = useCoverLoop((tl) => {
+  const ref = useCoverAnimation((tl) => {
     tl.fromTo('.line', { autoAlpha: 1, scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.2, ease: 'power2.out', stagger: 0.28 }, 0.2)
     tl.fromTo('.bar', { attr: { width: BAR_LOW } }, { attr: { width: BAR_WIDTH }, duration: 1.8, ease: 'none' }, 0.2)
     tl.fromTo('.pct', { textContent: 14 }, { textContent: 100, snap: { textContent: 1 }, duration: 1.8, ease: 'none' }, 0.2)
@@ -223,7 +227,7 @@ const HITS = [
 ]
 
 function HoneypotCover({ className }: { className?: string }) {
-  const ref = useCoverLoop((tl) => {
+  const ref = useCoverAnimation((tl) => {
     tl.fromTo('.core', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.4, ease: 'back.out(1.6)' }, 0.1)
 
     HITS.forEach((hit, i) => {
