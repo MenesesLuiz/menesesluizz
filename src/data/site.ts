@@ -112,7 +112,7 @@ function build(lang: Lang) {
         'Todo pull request passa por Semgrep, CodeQL, busca de segredos e revisão de dependências.',
       ),
     ],
-    url: 'https://github.com/MenesesLuiz/VigiSOC',
+    url: t('https://github.com/MenesesLuiz/VigiSOC/blob/main/README.en.md', 'https://github.com/MenesesLuiz/VigiSOC'),
     cover: 'vigisoc',
     accent: 'ai',
   }
@@ -171,8 +171,8 @@ function build(lang: Lang) {
           'Desenvolvimento de agentes de IA com o framework Strands Agents e LLMs: interpretação de linguagem natural, tool use, gerenciamento de contexto e orquestração de múltiplos passos.',
         ),
         t(
-          'Agents integrated, through MCP, with simulated payment APIs in a sandbox (card and Pix), applying agentic payment protocols, idempotency, spending limits and traceability.',
-          'Integração de agentes, via MCP, a APIs de pagamento simuladas em sandbox (cartão e Pix), aplicando protocolos de agentic payments, idempotência, limites de gasto e rastreabilidade.',
+          'Agents connected, through MCP, to mocked Pix and card payments: no real money or real payment provider.',
+          'Integração de agentes, via MCP, a pagamentos com Pix e cartão mockados: sem dinheiro real nem provedor de pagamento real.',
         ),
         t(
           'Security from the start: API authentication and authorization, secret protection, input validation, least-privilege AWS IAM and an auditable record of the actions taken by the model.',
