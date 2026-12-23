@@ -81,7 +81,8 @@ export default function Maneki3D({ onFail }: { onFail: () => void }) {
     watcher.observe(canvas)
     const render = (_time: number, dt: number) => {
       if (!visible) return
-      spinner.rotation.y += SPIN * (dt / 1000)
+      // Espera a tela de abertura sair, para o gato aparecer de frente.
+      if (!document.querySelector('[data-loader]')) spinner.rotation.y += SPIN * (dt / 1000)
       renderer.render(scene, camera)
     }
     gsap.ticker.add(render)

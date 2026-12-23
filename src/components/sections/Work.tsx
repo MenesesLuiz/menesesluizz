@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { ArrowUpRightIcon } from 'lucide-react'
-import { projects, type Project } from '@/data/site'
+import type { Project } from '@/data/site'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { useContent } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 import { ProjectCover } from './ProjectCovers'
 import { SectionLabel } from './SectionLabel'
@@ -15,6 +16,7 @@ const accentBg: Record<Project['accent'], string> = {
 
 /** Galeria fixada na tela: no desktop o scroll vertical move os cards na horizontal; no celular vira lista. */
 export function Work() {
+  const { projects, navLinks, ui } = useContent()
   const rootRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const progressRef = useRef<HTMLDivElement>(null)
@@ -22,11 +24,11 @@ export function Work() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      mm.add('(min-width: 768px)', () => {
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         const track = trackRef.current!
         const distance = () => track.scrollWidth - window.innerWidth
 
-        gsap
+        const tl = gsap
           .timeline({
             scrollTrigger: {
               trigger: rootRef.current,
@@ -39,24 +41,38 @@ export function Work() {
           })
           .to(track, { x: () => -distance(), ease: 'none' }, 0)
           .fromTo(progressRef.current, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0)
+
+        // Teclado: focar um card fora da tela faz o navegador rolar a seção por dentro. Desfaz isso e rola a página até o card.
+        const root = rootRef.current!
+        const onFocus = (e: FocusEvent) => {
+          const el = e.target as HTMLElement
+          if (!el.matches(':focus-visible')) return
+          const st = tl.scrollTrigger!
+          const x = el.getBoundingClientRect().left - track.getBoundingClientRect().left
+          requestAnimationFrame(() => {
+            window.scrollTo(0, st.start + gsap.utils.clamp(0, distance(), x - (window.innerWidth - el.offsetWidth) / 2))
+          })
+        }
+        root.addEventListener('focusin', onFocus)
+        return () => root.removeEventListener('focusin', onFocus)
       })
     },
     { scope: rootRef },
   )
 
   return (
-    <section ref={rootRef} id="trabalhos" className="relative isolate overflow-hidden py-24 md:flex md:h-svh md:items-center md:py-0">
+    <section ref={rootRef} id="work" className="relative isolate overflow-clip py-24 md:flex md:h-svh md:items-center md:pt-16 md:pb-14 motion-reduce:md:overflow-x-auto">
       <div ref={trackRef} className="flex flex-col gap-16 px-4 md:w-max md:flex-row md:items-center md:gap-16 md:px-12">
         <header className="max-w-lg shrink-0 md:w-[32rem]">
-          <SectionLabel index={1}>Trabalhos</SectionLabel>
-          <h2 data-reveal className="font-display mt-6 text-6xl leading-[0.9] md:text-8xl">
-            Trabalhos <span className="text-beni">selecionados</span>
+          <SectionLabel index={2}>{navLinks[1].title}</SectionLabel>
+          <h2 data-reveal className="font-display mt-6 text-[min(3.75rem,16vw)] leading-[0.9] md:text-7xl lg:text-8xl">
+            {ui.workTitle[0]} <span className="text-beni">{ui.workTitle[1]}</span>
           </h2>
           <p data-reveal className="text-muted-foreground mt-6 text-base md:text-lg">
-            Do corporativo ao criativo: projetos feitos sob medida para cada marca, sempre rápidos e leves.
+            {ui.workIntro}
           </p>
           <p data-reveal className="font-display text-muted-foreground mt-10 hidden tracking-[0.25em] md:block">
-            Role para ver →
+            {ui.scroll}
           </p>
         </header>
 
@@ -66,26 +82,27 @@ export function Work() {
 
         <div className="flex shrink-0 flex-col items-start gap-6 md:w-[24rem]">
           <p data-reveal className="font-display text-5xl leading-[0.95] md:text-6xl">
-            O próximo pode ser <span className="text-beni">o seu.</span>
+            {ui.next[0]} <span className="text-beni">{ui.next[1]}</span>
           </p>
           <a
             data-reveal
-            href="#contato"
+            href="#contact"
             className="font-display border-kinari hover:bg-kinari hover:text-sumi inline-flex items-center gap-2 rounded-full border px-6 py-3 text-lg tracking-widest"
           >
-            Vamos conversar <ArrowUpRightIcon className="size-5" />
+            {ui.talk} <ArrowUpRightIcon className="size-5" />
           </a>
         </div>
       </div>
 
-      <div aria-hidden className="absolute inset-x-12 bottom-10 hidden h-px bg-kinari md:block">
+      <div aria-hidden className="absolute inset-x-12 bottom-8 hidden h-1 bg-kinari md:block motion-reduce:md:hidden">
         <div ref={progressRef} className="bg-beni h-full origin-left" />
       </div>
     </section>
   )
 }
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project, index, sideBySide }: { project: Project; index: number; /** No tablet, capa e texto lado a lado. */ sideBySide?: boolean }) {
+  const { ui } = useContent()
   const number = String(index + 1).padStart(2, '0')
   const Wrapper = project.url ? 'a' : 'div'
 
@@ -93,13 +110,13 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     <article data-reveal className="project-card group shrink-0">
       <Wrapper
         {...(project.url ? { href: project.url, target: '_blank', rel: 'noreferrer' } : {})}
-        className="block"
+        className={cn('block', sideBySide && 'md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-center md:max-lg:gap-8')}
       >
         <div className="bg-muted relative aspect-[16/10] overflow-hidden rounded-2xl border">
           {project.image ? (
             <img
               src={project.image}
-              alt={`Página inicial do site ${project.title}`}
+              alt={`${ui.siteAlt} ${project.title}`}
               loading="lazy"
               decoding="async"
               className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -111,12 +128,13 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           )}
           {!project.url && (
             <span className="font-display bg-beni text-kinari absolute top-4 right-4 rotate-6 rounded-md border-2 border-kinari px-2 py-1 text-xs tracking-widest">
-              Em breve
+              {ui.soon}
             </span>
           )}
         </div>
+        <div>
         <div className="mt-5 flex items-baseline justify-between gap-4">
-          <h3 className="font-display text-4xl md:text-5xl">
+          <h3 className="font-display text-4xl 2xl:text-5xl">
             <span className="text-muted-foreground mr-3 text-xl md:text-2xl">{number}</span>
             {project.title}
           </h3>
@@ -126,16 +144,17 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </div>
         {project.description && <p className="text-muted-foreground mt-3 text-sm md:text-base">{project.description}</p>}
         <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-          <span>{project.category}</span>
-          <span aria-hidden>·</span>
-          <span>{project.year}</span>
-          <span className="flex flex-wrap gap-2">
+          <span>
+            {project.category} · {project.year}
+          </span>
+          <span className="flex w-full flex-wrap gap-2">
             {project.tags.map((tag) => (
               <span key={tag} className="rounded-full border px-2.5 py-0.5 text-xs">
                 {tag}
               </span>
             ))}
           </span>
+        </div>
         </div>
       </Wrapper>
     </article>

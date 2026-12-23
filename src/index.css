@@ -62,6 +62,13 @@
   --color-destructive-foreground: #f2ecdf;
 }
 
+/* Telas grandes: tudo que é medido em rem cresce junto (16 px em 1920x1080, cerca de 21 px em 2560x1440). */
+@media (min-width: 1920px) {
+  html {
+    font-size: clamp(100%, min(0.8333vw, 1.48svh), 200%);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -69,7 +76,7 @@
 
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 64px; /* altura da barra fixa, quando o Lenis está desligado */
+    scroll-padding-top: 4rem; /* altura da barra fixa */
   }
 
   body {
@@ -86,9 +93,14 @@
     outline: 2px solid var(--color-beni);
     outline-offset: 3px;
   }
+
+  /* Contorno vermelho não aparece sobre o footer vermelho. */
+  .sticky-footer :focus-visible {
+    outline-color: var(--color-kinari);
+  }
 }
 
-/* Texto vazado (anos na seção de formação) */
+/* Texto vazado (prévia gerada dos cards sem print) */
 .text-outline {
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1px currentColor;
@@ -96,8 +108,14 @@
 
 /* Cards da galeria horizontal: no desktop a largura respeita a altura da tela */
 @media (min-width: 768px) {
-  #trabalhos .project-card {
-    width: min(60vw, 52rem, calc((100svh - 15rem) * 1.6));
+  #work .project-card {
+    width: max(20rem, min(60vw, 52rem, calc((100svh - 21rem) * 1.6)));
+  }
+}
+
+@media (min-width: 768px) and (orientation: portrait) {
+  #work .project-card {
+    width: 80vw;
   }
 }
 
@@ -112,7 +130,8 @@
   animation-direction: reverse;
 }
 
-.marquee-row:hover .marquee {
+.marquee-row:hover .marquee,
+.marquee[data-paused] {
   animation-play-state: paused;
 }
 
@@ -122,18 +141,32 @@
   }
 }
 
+/* No celular e com movimento reduzido a faixa vira lista: todas as tecnologias aparecem de uma vez. */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .marquee {
+    width: auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    animation: none;
+  }
+
+  .marquee > [aria-hidden] {
+    display: none;
+  }
+}
+
 /* Footer revelado por baixo do conteúdo */
 /* Os kanji (dois empilhados, 9vw cada) crescem com a largura; a altura acompanha para não cortar o título em telas largas. */
 @media (min-width: 768px) {
   .sticky-footer {
-    --footer-h: max(560px, calc(18vw + 400px));
+    --footer-h: max(35rem, calc(18vw + 27rem));
     height: var(--footer-h);
   }
 }
 
 @media (min-width: 1280px) {
   .sticky-footer {
-    --footer-h: max(560px, calc(18vw + 360px));
+    --footer-h: max(33rem, calc(18vw + 21rem));
   }
 }
 
@@ -142,10 +175,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
-    animation: none;
-  }
-
   *,
   *::before,
   *::after {

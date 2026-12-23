@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { BrandIcon } from '@/data/brand-icons'
 import {
   siAws,
@@ -24,6 +24,7 @@ import {
   siVercel,
 } from '@/data/brand-icons'
 import { SimpleIconSvg } from '@/components/ui/brand-icons'
+import { useContent } from '@/lib/lang'
 import { SectionLabel } from './SectionLabel'
 
 
@@ -34,20 +35,32 @@ const rows: { icons: BrandIcon[]; reverse?: boolean; duration: string }[] = [
 ]
 
 export function Stack() {
+  const { ui } = useContent()
+  const [paused, setPaused] = useState(false)
   return (
     <section id="stack" className="relative isolate py-24 md:py-36">
-      <div className="px-4 md:px-12">
-        <SectionLabel index={2}>Tech stack</SectionLabel>
-        <h2 data-reveal className="font-display mt-6 max-w-5xl text-6xl leading-[0.9] md:text-8xl">
-          Tecnologias e <span className="text-nezumi">ferramentas</span>
+      <div className="flex flex-wrap items-end justify-between gap-6 px-4 md:px-12">
+        <div>
+        <SectionLabel index={3}>Tech stack</SectionLabel>
+        <h2 data-reveal className="font-display mt-6 max-w-5xl text-[min(3.75rem,16vw)] leading-[0.9] md:text-7xl lg:text-8xl">
+          {ui.stackTitle[0]} <span className="text-nezumi">{ui.stackTitle[1]}</span>
         </h2>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPaused(!paused)}
+          className="font-display border-kinari hover:bg-kinari hover:text-sumi h-11 min-w-28 cursor-pointer border px-5 tracking-widest max-md:hidden motion-reduce:hidden"
+        >
+          {paused ? ui.play : ui.pause}
+        </button>
       </div>
 
-      <div className="mt-16 space-y-6 md:mt-24 md:space-y-10">
+      <div className="mt-12 space-y-3 px-4 md:mt-24 md:space-y-10 md:px-0 motion-reduce:md:px-12">
         {rows.map((row, i) => (
           <div key={i} className="marquee-row overflow-hidden">
             <ul
               className="marquee"
+              data-paused={paused || undefined}
               data-reverse={row.reverse || undefined}
               style={{ '--marquee-duration': row.duration } as CSSProperties}
             >
@@ -57,10 +70,10 @@ export function Stack() {
                   <li
                     key={`${copy}-${icon.slug}`}
                     aria-hidden={copy > 0 || undefined}
-                    className="group hover:border-beni mr-4 flex shrink-0 items-center gap-4 rounded-full border px-6 py-4 md:mr-6 md:px-8 md:py-5"
+                    className="group hover:border-beni flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 md:mr-6 md:gap-4 md:px-8 md:py-5"
                   >
-                    <SimpleIconSvg icon={icon} className="text-kinari group-hover:text-beni size-7 md:size-9" />
-                    <span className="font-display text-2xl tracking-wide md:text-3xl">{icon.title}</span>
+                    <SimpleIconSvg icon={icon} className="text-kinari group-hover:text-beni size-5 md:size-9" />
+                    <span className="font-display text-lg tracking-wide md:text-3xl">{icon.title}</span>
                   </li>
                 )),
               )}

@@ -46,9 +46,9 @@ export default function App() {
       {/* O <main> tem fundo próprio para cobrir o footer, que fica fixo por baixo. */}
       <main ref={mainRef} className="bg-background relative z-10">
         <Hero />
+        <Projects />
         <Work />
         <Stack />
-        <Projects />
         <Experience />
         <Certificates />
         <Education />

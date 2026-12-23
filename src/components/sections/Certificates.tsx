@@ -1,14 +1,15 @@
 import { ArrowUpRightIcon } from 'lucide-react'
-import { certificates } from '@/data/site'
+import { useContent } from '@/lib/lang'
 import { SectionLabel } from './SectionLabel'
 
 /** Lista compacta, no padrão da Experiência; a imagem do certificado só aparece como prévia ao passar o mouse. */
 export function Certificates() {
+  const { certificates, navLinks, ui } = useContent()
   return (
-    <section id="certificados" className="relative isolate px-4 pb-24 md:px-12 md:pb-36">
-      <SectionLabel index={5}>Certificados</SectionLabel>
-      <h2 data-reveal className="font-display mt-6 max-w-5xl text-6xl leading-[0.9] md:text-8xl">
-        Certificações e <span className="text-beni">cursos</span>
+    <section id="certificates" className="relative isolate px-4 pb-24 md:px-12 md:pb-36">
+      <SectionLabel index={5}>{navLinks[4].title}</SectionLabel>
+      <h2 data-reveal className="font-display mt-6 max-w-5xl text-[min(3.75rem,16vw)] leading-[0.9] md:text-7xl lg:text-8xl">
+        {ui.certificatesTitle[0]} <span className="text-beni">{ui.certificatesTitle[1]}</span>
       </h2>
 
       <ul className="mt-16 border-b md:mt-24">
@@ -30,7 +31,7 @@ export function Certificates() {
               </div>
               <ArrowUpRightIcon className="group-hover:text-beni size-6 shrink-0 transition-colors" />
               {/* Prévia só em aparelho com mouse, acima da linha para não cobrir o título; no toque, a linha abre o certificado direto. */}
-              <span className="pointer-events-none absolute right-20 bottom-[calc(100%-1.5rem)] z-10 hidden w-80 rotate-2 opacity-0 shadow-2xl transition duration-300 group-hover:rotate-0 group-hover:opacity-100 [@media(hover:hover)]:block">
+              <span className="pointer-events-none absolute right-20 bottom-[calc(100%-1.5rem)] border-kinari z-10 hidden w-80 border-2 [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-300 group-hover:[clip-path:inset(0)] group-focus-visible:[clip-path:inset(0)] [@media(hover:hover)]:block">
                 <img src={cert.image} alt="" loading="lazy" decoding="async" className="block w-full" />
               </span>
             </a>
