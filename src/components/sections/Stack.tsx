@@ -49,13 +49,13 @@ export function Stack() {
         <button
           type="button"
           onClick={() => setPaused(!paused)}
-          className="font-display border-kinari hover:bg-kinari hover:text-sumi h-11 min-w-28 cursor-pointer border px-5 tracking-widest max-md:hidden motion-reduce:hidden"
+          className="font-display border-kinari hover:bg-kinari hover:text-sumi h-11 min-w-28 cursor-pointer border px-5 tracking-widest motion-reduce:hidden"
         >
           {paused ? ui.play : ui.pause}
         </button>
       </div>
 
-      <div className="mt-12 space-y-3 px-4 md:mt-24 md:space-y-10 md:px-0 motion-reduce:md:px-12">
+      <div className="mt-12 space-y-4 md:mt-24 md:space-y-10 motion-reduce:px-4 motion-reduce:md:px-12">
         {rows.map((row, i) => (
           <div key={i} className="marquee-row overflow-hidden">
             <ul
@@ -70,10 +70,10 @@ export function Stack() {
                   <li
                     key={`${copy}-${icon.slug}`}
                     aria-hidden={copy > 0 || undefined}
-                    className="group hover:border-beni flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 md:mr-6 md:gap-4 md:px-8 md:py-5"
+                    className="group hover:border-beni mr-3 flex shrink-0 items-center gap-3 rounded-full border px-5 py-3 motion-reduce:max-md:mr-0 md:mr-6 md:gap-4 md:px-8 md:py-5"
                   >
-                    <SimpleIconSvg icon={icon} className="text-kinari group-hover:text-beni size-5 md:size-9" />
-                    <span className="font-display text-lg tracking-wide md:text-3xl">{icon.title}</span>
+                    <SimpleIconSvg icon={icon} className="text-kinari group-hover:text-beni size-6 md:size-9" />
+                    <span className="font-display text-xl tracking-wide md:text-3xl">{icon.title}</span>
                   </li>
                 )),
               )}

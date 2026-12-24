@@ -141,8 +141,8 @@
   }
 }
 
-/* No celular e com movimento reduzido a faixa vira lista: todas as tecnologias aparecem de uma vez. */
-@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+/* Com movimento reduzido a faixa vira lista: todas as tecnologias aparecem de uma vez. */
+@media (prefers-reduced-motion: reduce) {
   .marquee {
     width: auto;
     flex-wrap: wrap;
