@@ -27,6 +27,8 @@ export interface Certificate {
   year: string
   /** Imagem do certificado (ex.: /certificados/nome.webp). */
   image: string
+  /** Selo quadrado, não folha: a prévia sai menor para não pesar mais que as outras. */
+  badge?: boolean
   url?: string
 }
 
@@ -244,6 +246,7 @@ function build(lang: Lang) {
       issuer: 'Cisco Networking Academy',
       year: '2025',
       image: '/certificados/cisco.png',
+      badge: true,
       url: 'https://www.credly.com/badges/1d759f1f-bf50-4a77-b23c-aab152bd6a40',
     },
   ]

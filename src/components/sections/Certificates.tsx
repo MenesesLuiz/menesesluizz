@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon } from 'lucide-react'
 import { useContent } from '@/lib/lang'
+import { cn } from '@/lib/utils'
 import { SectionLabel } from './SectionLabel'
 
 /** Lista compacta, no padrão da Experiência; a imagem do certificado só aparece como prévia ao passar o mouse. */
@@ -31,8 +32,14 @@ export function Certificates() {
               </div>
               <ArrowUpRightIcon className="group-hover:text-beni size-6 shrink-0 transition-colors" />
               {/* Prévia só em aparelho com mouse, acima da linha para não cobrir o título; no toque, a linha abre o certificado direto. */}
-              <span className="pointer-events-none absolute right-20 bottom-[calc(100%-1.5rem)] border-kinari z-10 hidden w-80 border-2 [clip-path:inset(100%_0_0_0)] transition-[clip-path] duration-300 group-hover:[clip-path:inset(0)] group-focus-visible:[clip-path:inset(0)] [@media(hover:hover)]:block">
-                <img src={cert.image} alt="" loading="lazy" decoding="async" className="block w-full" />
+              {/* `invisible`, e não clip-path: assim o lazy baixa a imagem quando a seção se aproxima, antes do hover. */}
+              <span
+                className={cn(
+                  'pointer-events-none invisible absolute right-20 bottom-[calc(100%-1.5rem)] z-10 hidden group-hover:visible group-focus-visible:visible [@media(hover:hover)]:block',
+                  cert.badge ? 'w-44' : 'w-80',
+                )}
+              >
+                <img src={cert.image} alt="" loading="lazy" className="block w-full" />
               </span>
             </a>
           </li>
