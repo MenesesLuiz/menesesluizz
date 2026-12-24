@@ -15,12 +15,13 @@ export function Certificates() {
 
       <ul className="mt-16 border-b md:mt-24">
         {certificates.map((cert) => (
-          <li key={cert.title} data-reveal className="border-t">
+          <li key={cert.title} className="relative">
             <a
+              data-reveal
               href={cert.url ?? cert.image}
               target="_blank"
               rel="noreferrer"
-              className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-6 md:grid-cols-[14rem_minmax(0,1fr)_auto] md:gap-x-10 md:py-8"
+              className="group peer grid border-t grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-6 md:grid-cols-[14rem_minmax(0,1fr)_auto] md:gap-x-10 md:py-8"
             >
               <p className="font-display text-nezumi hidden text-3xl tracking-wide md:block">{cert.year}</p>
               <div>
@@ -31,17 +32,17 @@ export function Certificates() {
                 </p>
               </div>
               <ArrowUpRightIcon className="group-hover:text-beni size-6 shrink-0 transition-colors" />
-              {/* Prévia só em aparelho com mouse, acima da linha para não cobrir o título; no toque, a linha abre o certificado direto. */}
-              {/* `invisible`, e não clip-path: assim o lazy baixa a imagem quando a seção se aproxima, antes do hover. */}
-              <span
-                className={cn(
-                  'pointer-events-none invisible absolute right-20 bottom-[calc(100%-1.5rem)] z-10 hidden group-hover:visible group-focus-visible:visible [@media(hover:hover)]:block',
-                  cert.badge ? 'w-44' : 'w-80',
-                )}
-              >
-                <img src={cert.image} alt="" loading="lazy" className="block w-full" />
-              </span>
             </a>
+            {/* Prévia só em aparelho com mouse, acima da linha para não cobrir o título; no toque, a linha abre o certificado direto. */}
+            {/* `invisible` e fora do data-reveal: com clip-path, o lazy só baixaria a imagem quando a linha aparecesse. */}
+            <span
+              className={cn(
+                'pointer-events-none invisible absolute right-20 bottom-[calc(100%-1.5rem)] z-10 hidden peer-hover:visible peer-focus-visible:visible [@media(hover:hover)]:block',
+                cert.badge ? 'w-44' : 'w-80',
+              )}
+            >
+              <img src={cert.image} alt="" loading="lazy" className="block w-full" />
+            </span>
           </li>
         ))}
       </ul>
